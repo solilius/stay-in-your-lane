@@ -44,6 +44,10 @@
     .ask { max-width: 820px; margin: 0 auto; font-size: 1.12rem; }
     .ask strong { color: var(--wood); }
     .timeline li.next b { color: #8fd3ff; }
+    .timeline li.cancelled::before { background: #9aa3ad; }
+    .timeline li.cancelled b { color: #9aa3ad; text-decoration: line-through; }
+    .timeline li.cancelled s { color: #c4ccd4; }
+    .timeline .cancel-note { display: block; font-style: normal; font-weight: 800; color: #ff9b8a; }
     .team { display: grid; grid-template-columns: 170px 1fr; gap: 30px; align-items: center; max-width: 900px; }
     .team__photo { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
     @media (max-width: 640px) { .team { grid-template-columns: 1fr; justify-items: center; } }
@@ -260,7 +264,7 @@
           <tr><th>Platforms</th><td>Windows, macOS (Steam). Free demo on Steam, browser version on itch.io. Open to console and mobile ports</td></tr>
           <tr><th>Engine</th><td>Unity 6</td></tr>
           <tr><th>Price (planned)</th><td>About $9</td></tr>
-          <tr><th>Release</th><td>Q2 2027 (flexible)</td></tr>
+          <tr><th>Release</th><td>Q2 2027? (open to a publisher's plan)</td></tr>
           <tr><th>Steam demo</th><td>Out now (since October 31, 2026)</td></tr>
           <tr><th>Languages</th><td>English, Spanish, Portuguese, Russian, Simplified Chinese, Japanese</td></tr>
         </table>
@@ -348,7 +352,7 @@
       <p>The game is <strong>almost done and self-funded</strong>.</p>
       <p>I'm looking for a <strong>marketing partner</strong>: someone who knows how to get a game like this in front of strategy players, creators and press, and can help it hit its launch window.</p>
       <ul>
-        <li>Grow wishlists before <strong>Steam Next Fest (Feb 22, 2027)</strong></li>
+        <li>Grow wishlists before launch</li>
         <li>Creator and streamer outreach (the online 1v1 and 2v2 is built for streams)</li>
         <li>Launch plan and release date (the date is flexible)</li>
         <li>Press, festivals and showcases</li>
@@ -367,8 +371,8 @@
       <li><b>May 24, 2026</b><span>Development started</span></li>
       <li><b>Aug 15, 2026</b><span>Steam page went live</span></li>
       <li><b>Oct 31, 2026</b><span>Steam demo went live</span></li>
-      <li class="next"><b>Feb 22, 2027</b><span>Steam Next Fest</span></li>
-      <li class="next"><b>Q2 2027</b><span>Full release (flexible, open to a publisher's plan)</span></li>
+      <li class="cancelled"><b>Feb 22, 2027</b><span><s>Steam Next Fest</s><em class="cancel-note">Cancelled by Valve</em></span></li>
+      <li class="next"><b>Q2 2027?</b><span>Full release (flexible, open to a publisher's plan)</span></li>
     </ul>
   </div>
 </section>
@@ -397,11 +401,11 @@
 
 <script>
 // ============ UPDATE YOUR NUMBERS HERE ============
-const UPDATED = "December 1, 2026";
+const UPDATED = "December 2, 2026";
 
 const STATS = {
   demo: [
-    { label: "Wishlists", value: 310 },
+    { label: "Wishlists", value: 327 },
     { label: "Typical demo playtime", value: 22, suffix: " min", note: "median, Steam demo" },
   ],
 };
