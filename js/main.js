@@ -149,8 +149,12 @@ $("#awakenBtn").addEventListener("click", () => { awake = !awake; renderUnit(); 
 $$(".side").forEach(b => b.addEventListener("click", () => setFaction(b.dataset.faction)));
 setFaction("herd");
 
-// --- Game mods as stickers
-$("#mods").innerHTML = MODS.map((m, i) => `<div class="mod" style="--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg"><h4>${m.name}</h4><p>${m.text}</p></div>`).join("");
+// --- Game mods, win conditions and progress as stickers
+const TILT = [-2, 1.5, -1, 2, -1.5, 1];
+const stickers = list => list.map((m, i) => `<div class="mod" style="--r:${TILT[i % TILT.length]}deg"><h4>${m.name}</h4><p>${m.text}</p></div>`).join("");
+$("#mods").innerHTML = stickers(MODS);
+$("#wins").innerHTML = stickers(WIN_CONDITIONS);
+$("#progress").innerHTML = stickers(PROGRESS);
 
 // --- Outlined text (see .ol in style.css)
 $$(".title, .subtitle, .versus__vs, .mode__art--vs span, .mod h4").forEach(el => {

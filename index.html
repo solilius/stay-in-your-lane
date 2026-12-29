@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -73,9 +73,9 @@
     <div class="steps" id="steps">
       <ol class="steps__list">
         <li class="is-active" data-video="economy"><b>1</b><div><h3>Mine gold</h3><p>Send miners to the gold mine. More miners, more units. Fewer miners, faster attack.</p></div><i class="steps__bar"></i></li>
-        <li data-video="tech"><b>2</b><div><h3>Unlock new units</h3><p>Spend gold on your tech tree to unlock units, spells and upgrades in the order you want.</p></div><i class="steps__bar"></i></li>
+        <li data-video="tech"><b>2</b><div><h3>Unlock new units</h3><p>Spend gold on your tech tree to unlock units and spells in the order you want.</p></div><i class="steps__bar"></i></li>
         <li data-video="spells"><b>3</b><div><h3>Cast spells</h3><p>Use mana to root, heal, shield or blast at the moment the fight turns.</p></div><i class="steps__bar"></i></li>
-        <li data-video="defenses"><b>4</b><div><h3>Build defenses</h3><p>Turrets and landmines buy time when the other side pushes too hard.</p></div><i class="steps__bar"></i></li>
+        <li data-video="defenses"><b>4</b><div><h3>Build up your base</h3><p>Turrets and landmines buy time when the other side pushes too hard. Upgrade your base for mana and a bigger army.</p></div><i class="steps__bar"></i></li>
         <li data-video="push"><b>5</b><div><h3>Bring their base down</h3><p>Win the lane, keep pushing and knock the enemy base flat.</p></div><i class="steps__bar"></i></li>
       </ol>
       <div class="steps__screen">
@@ -91,7 +91,7 @@
 <section class="factions" id="factions">
   <div class="wrap">
     <h2 class="title">Pick your side</h2>
-    <p class="lede">Every unit, spell and upgrade is an animal pun. Every pun can win you the match.</p>
+    <p class="lede">Every unit, spell and awakening is a pun. Every pun can win you the match.</p>
     <div class="versus">
       <button class="side side--herd is-active" data-faction="herd">
         <img src="assets/img/crest-herd.webp" alt="">
@@ -165,12 +165,25 @@
           <img src="assets/img/crest-grove.webp" alt="">
         </div>
         <h3>Custom Battle</h3>
-        <p>Play against the computer on Easy, Normal or Hard, or go online with friends and random players. Invite friends straight from Steam.</p>
+        <p>Play against the computer from Easy to Extreme, or go online with friends and random players. Invite friends straight from Steam.</p>
+      </article>
+      <article class="mode mode--endless">
+        <div class="mode__art">
+          <img class="mode__char mode__char--c" src="assets/img/char-kip.webp" alt="Kip">
+        </div>
+        <h3>Endless</h3>
+        <p>No enemy base, just more and more enemies. Build your economy, hold the lane as long as you can and put your best time on the leaderboard.</p>
       </article>
     </div>
 
     <h3 class="subtitle">Mix it up with game mods</h3>
     <div class="mods" id="mods"></div>
+
+    <h3 class="subtitle">Or change how you win</h3>
+    <div class="mods" id="wins"></div>
+
+    <h3 class="subtitle">Track your progress</h3>
+    <div class="mods" id="progress"></div>
   </div>
 </section>
 
@@ -228,7 +241,7 @@
 
 <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-<script src="js/data.js?v=4"></script>
-<script src="js/main.js?v=7"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>
