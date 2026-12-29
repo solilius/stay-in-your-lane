@@ -235,7 +235,7 @@
     <p class="lede">Games where you summon units that march and fight on their own, and how they sold on Steam. The genre is huge on browser and mobile (Age of War, Stick War) but has very few games on Steam.</p>
     <div class="comps-wrap">
       <table class="comps">
-        <thead><tr><th>Game</th><th>Released</th><th>Price</th><th>Publisher</th><th style="text-align:right">Steam reviews</th><th style="text-align:right">Copies sold</th><th style="text-align:right">Revenue</th></tr></thead>
+        <thead><tr><th>Game</th><th>Released</th><th>Full price</th><th>Publisher</th><th style="text-align:right">Steam reviews</th><th style="text-align:right">Copies sold</th><th style="text-align:right">Gross revenue</th></tr></thead>
         <tbody id="comps"></tbody>
       </table>
     </div>
@@ -417,17 +417,17 @@ const STATS = {
   ],
 };
 
-const COMPS_NOTE = "Copies and revenue are Gamalytic estimates (gross, base game), October and November 2026.";
+const COMPS_NOTE = "Gamalytic estimates, December 2026. Gross revenue is for the base game only, before Steam's cut. It counts the discounted and regional prices people really paid, so it is lower than full price x copies.";
 const COMPS = [
-  { name: "Kingdom Two Crowns", year: "2018", price: "$19.99", publisher: "Raw Fury", reviews: 42241, copies: 1354700, revenue: 7458300 },
-  { name: "Kingdom: New Lands", year: "2016", price: "$14.99", publisher: "Raw Fury", reviews: 12495, copies: 1202100, revenue: 4805100 },
-  { name: "Warpips", year: "2022", price: "$16.99", publisher: "Daedalic", reviews: 5236, copies: 405700, revenue: 1900000 },
-  { name: "Kingdom Eighties", year: "2023", price: "$11.99", publisher: "Raw Fury", reviews: 3412, copies: 168900, revenue: 1019700 },
-  { name: "CastleStorm", year: "2013", price: "$9.99", publisher: "Zen Studios", reviews: 1600, copies: 181300, revenue: 811700 },
-  { name: "Mushroom Wars 2", year: "2017", price: "$14.99", publisher: "Azur Games", reviews: 977, copies: 44000, revenue: 368200 },
-  { name: "Swords and Soldiers HD", year: "2010", price: "$5.99", publisher: "Atari", reviews: 1062, copies: 64100, revenue: 204700 },
-  { name: "Operation: Polygon Storm", year: "2024", price: "$14.99", publisher: "Untold Tales", reviews: 292, copies: 15900, revenue: 133000 },
-  { name: "Swords and Soldiers 2 Shawarmageddon", year: "2018", price: "$9.99", publisher: "Atari", reviews: 324, copies: 23300, revenue: 117100 },
+  { name: "Kingdom Two Crowns", year: "2018", price: "$19.99", publisher: "Raw Fury", reviews: "43K", copies: 1400000, revenue: 7100000 },
+  { name: "Kingdom: New Lands", year: "2016", price: "$14.99", publisher: "Raw Fury", reviews: "12.6K", copies: 1200000, revenue: 4400000 },
+  { name: "Warpips", year: "2022", price: "$16.99", publisher: "Daedalic", reviews: "5.3K", copies: 413700, revenue: 2000000 },
+  { name: "Kingdom Eighties", year: "2023", price: "$11.99", publisher: "Raw Fury", reviews: "3.4K", copies: 173700, revenue: 1000000 },
+  { name: "CastleStorm", year: "2013", price: "$9.99", publisher: "Zen Studios", reviews: "1.6K", copies: 178800, revenue: 732600 },
+  { name: "Mushroom Wars 2", year: "2017", price: "$14.99", publisher: "Azur Games", reviews: "977", copies: 52600, revenue: 401200 },
+  { name: "Swords and Soldiers HD", year: "2010", price: "$5.99", publisher: "Atari", reviews: "1.1K", copies: 73600, revenue: 150600 },
+  { name: "Operation: Polygon Storm", year: "2024", price: "$14.99", publisher: "Untold Tales", reviews: "296", copies: 17100, revenue: 139100 },
+  { name: "Swords and Soldiers 2 Shawarmageddon", year: "2018", price: "$9.99", publisher: "Atari", reviews: "330", copies: 25800, revenue: 115300 },
 ];
 // ===================================================
 
@@ -456,7 +456,7 @@ $("#updated").textContent = UPDATED;
 const short = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
 $("#comps").innerHTML = COMPS.map(c => `
   <tr><td>${c.name}</td><td>${c.year}</td><td>${c.price}</td><td>${c.publisher}</td>
-  <td class="n">${fmt(c.reviews)}</td><td class="n">${short(c.copies)}</td><td class="n">$${short(c.revenue)}</td></tr>`).join("");
+  <td class="n">${c.reviews}</td><td class="n">${short(c.copies)}</td><td class="n">$${short(c.revenue)}</td></tr>`).join("");
 $("#compsNote").textContent = COMPS_NOTE;
 
 // Outlined headings (same look as the main page)
